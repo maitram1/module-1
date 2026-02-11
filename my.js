@@ -1,41 +1,48 @@
-function laSoThanThiet(a, b) {
+function calculate() {
 
-    var sumA = 0;
-    for (var i = 1; i < a; i++) {
-        if (a % i == 0) {
-            sumA = sumA + i;
-        }
-    }
+    var input = document.getElementById("arrayInput").value;
 
-    var sumB = 0;
-    for (var j = 1; j < b; j++) {
-        if (b % j == 0) {
-            sumB = sumB + j;
-        }
-    }
-
-    if (sumA == b && sumB == a) {
-        return true;
-    } else {
-        return false;
-    }
-}
-
-function kiemTra() {
-    var a = parseInt(document.getElementById("num1").value);
-    var b = parseInt(document.getElementById("num2").value);
-
-    if (isNaN(a) || isNaN(b) || a <= 0 || b <= 0) {
-        document.getElementById("result").innerText =
-            "Vui lòng nhập hai số nguyên dương!";
+    if (input == "") {
+        document.getElementById("result").innerText = "Vui lòng nhập dãy số";
         return;
     }
 
-    if (laSoThanThiet(a, b)) {
+    var arr = input.split(",");
+
+    var sum = 0;
+    var count = 0;
+    var text = "";
+
+    for (var i = 0; i < arr.length; i++) {
+
+        var num = parseInt(arr[i]);
+
+        if (isNaN(num) || num > 50) {
+            document.getElementById("result").innerText =
+                "Chỉ nhập số nguyên <= 50";
+            return;
+        }
+        
+        if (i % 2 == 0 && num % 2 != 0) {
+
+            sum = sum + num;
+            count = count + 1;
+
+            if (text == "") {
+                text = num;
+            } else {
+                text = text + " + " + num;
+            }
+        }
+    }
+
+    if (count == 0) {
         document.getElementById("result").innerText =
-            " True";
+            "Không có số lẻ ở vị trí chẵn";
     } else {
+        var avg = sum / count;
+
         document.getElementById("result").innerText =
-             " False";
+            "Trung bình = (" + text + ") / " + count + " = " + avg;
     }
 }
